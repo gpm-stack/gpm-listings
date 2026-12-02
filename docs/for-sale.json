@@ -2,6 +2,37 @@
   "updated_at": "2026-12-02",
   "homes": [
     {
+      "slug": "1020-1022-voorhees-ave",
+      "street": "1020-1022 Voorhees Ave",
+      "address": "1020-1022 Voorhees Ave, Jackson, MS 39209",
+      "status": "available",
+      "price": "$79,900",
+      "beds": "4",
+      "baths": "2",
+      "sqft": "2,066",
+      "year_built": "1954",
+      "type": "Duplex",
+      "tenant": true,
+      "rent": "",
+      "lease_ends": "",
+      "youtube": "",
+      "photos": [
+        "for-sale/1020-1022-voorhees-ave/01.jpg",
+        "for-sale/1020-1022-voorhees-ave/02.jpg",
+        "for-sale/1020-1022-voorhees-ave/03.jpg",
+        "for-sale/1020-1022-voorhees-ave/04.jpg",
+        "for-sale/1020-1022-voorhees-ave/05.jpg",
+        "for-sale/1020-1022-voorhees-ave/06.jpg"
+      ],
+      "description": [
+        "Side-by-side duplex on a quarter-acre lot in West Jackson. Each side has 2 bedrooms and 1 bathroom, about 1,033 square feet.",
+        "The 1022 side is rented at $600 a month. The 1020 side is vacant. It is being cleaned out now and will need a make-ready before it rents.",
+        "GPM already manages this property, so the tenant and the manager can stay in place."
+      ],
+      "packet": true,
+      "checked": "2026-12-02"
+    },
+    {
       "slug": "335-naples-rd",
       "street": "335 Naples Rd",
       "address": "335 Naples Rd, Jackson, MS 39206",
