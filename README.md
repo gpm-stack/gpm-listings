@@ -8,3 +8,15 @@ Keeps the Homes for Rent page on goodpropertymanager.com in sync with GPM's AppF
 - If AppFolio can't be read, the sync fails without changing anything, so the website keeps the last good list. GitHub emails the account owner when a run fails.
 
 Apply buttons go to AppFolio's application. Everything else (photos, video tours, details) stays on goodpropertymanager.com.
+
+# GPM homes for sale
+
+The Homes for Sale page on goodpropertymanager.com. It is separate from Homes for Rent: its own script, its own list, and nothing here reads AppFolio.
+
+- `docs/for-sale.json` is the list of houses. **A person keeps it by hand.** Only put in what the public may see: never what GPM paid, the seller's name, or anything from a deal packet that was not approved for the website.
+- `docs/gpm-sales.js` draws the list and each house's page. The Carrot page only loads this script. `docs/for-sale.html` is a test page.
+- Photos go in `docs/for-sale/<house>/` and are named in the house's `photos` list.
+- Each house has a `status`: `available`, `under-contract`, or `sold`. Change `checked` (and `updated_at` at the top) to today's date whenever someone confirms the list is still right. The page shows that date as "Last checked".
+- Optional for a house: `tenant` (true or false), `rent`, `lease_ends`, `youtube` (the video's id), `description` (a list of paragraphs), and `packet` (true shows "Send me the deal packet").
+- Every house page shows the notice "By appointment only. Please do not go to the property without an appointment." with TJ Pierce's number, (601) 317-6565, and his email, tjpiercegpm@gmail.com. Calls and emails about homes for sale go to him, not the office line.
+- "Ask about this home" opens the same Carrot form Homes for Rent uses (form 14), with the address already typed in, so questions arrive where website leads already go.

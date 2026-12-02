@@ -1,0 +1,40 @@
+{
+  "updated_at": "2026-12-02",
+  "homes": [
+    {
+      "slug": "335-naples-rd",
+      "street": "335 Naples Rd",
+      "address": "335 Naples Rd, Jackson, MS 39206",
+      "status": "available",
+      "price": "$99,900",
+      "beds": "3",
+      "baths": "2",
+      "sqft": "1,418",
+      "year_built": "1951",
+      "type": "Single-family",
+      "tenant": false,
+      "rent": "",
+      "lease_ends": "",
+      "youtube": "",
+      "photos": [
+        "for-sale/335-naples-rd/01.jpg",
+        "for-sale/335-naples-rd/02.jpg",
+        "for-sale/335-naples-rd/03.jpg",
+        "for-sale/335-naples-rd/04.jpg",
+        "for-sale/335-naples-rd/05.jpg",
+        "for-sale/335-naples-rd/06.jpg",
+        "for-sale/335-naples-rd/07.jpg",
+        "for-sale/335-naples-rd/08.jpg",
+        "for-sale/335-naples-rd/09.jpg",
+        "for-sale/335-naples-rd/10.jpg",
+        "for-sale/335-naples-rd/11.jpg",
+        "for-sale/335-naples-rd/12.jpg",
+        "for-sale/335-naples-rd/13.jpg",
+        "for-sale/335-naples-rd/14.jpg"
+      ],
+      "description": [],
+      "packet": true,
+      "checked": "2026-12-02"
+    }
+  ]
+}
