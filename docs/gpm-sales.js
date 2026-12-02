@@ -5,8 +5,8 @@
   var script = document.currentScript;
   var BASE = script && /^https?:/.test(script.src) ? script.src.replace(/[?#].*$/, '').replace(/[^/]+$/, '') : 'https://gpm-stack.github.io/gpm-listings/';
   // Sale questions go to TJ's direct line, not the office line the rental pages use.
-  var WHO = 'TJ Pierce', PHONE = '(601) 317-6565', TEL = 'tel:+16013176565', EMAIL = 'tjpiercegpm@gmail.com';
-  // "call TJ Pierce at (601) 317-6565 or email tjpiercegpm@gmail.com", with both as links. about = a house address for the email's subject line.
+  var WHO = 'TJ Pierce', PHONE = '(601) 317-6565', TEL = 'tel:+16013176565', EMAIL = 'supportgpm@gmail.com';
+  // "call TJ Pierce at (601) 317-6565 or email supportgpm@gmail.com", with both as links. The email is the company inbox, not TJ's own (changed December 2, 2026). about = a house address for the email's subject line.
   function reach(about) { return 'call ' + WHO + ' at <a href="' + TEL + '">' + PHONE + '</a> or email <a href="' + mailto(about) + '">' + EMAIL + '</a>'; }
   function mailto(about) { return 'mailto:' + EMAIL + '?subject=' + encodeURIComponent(about ? 'Question about ' + about : 'Question about a home for sale'); }
   // Carrot form "Question About This Property", the same one Homes for Rent uses. When the page includes it, "Ask about this home" opens it with the address filled in.
@@ -160,8 +160,8 @@
       '<aside class="gh-side"><dl>' + rows + '</dl>' +
       (sold ? '<a class="gh-btn gh-btn-navy" href="' + location.pathname + '">See homes for sale</a>' : '<a class="gh-btn gh-btn-gold gh-ask-btn" href="/contact-us/">Ask about this home</a>') +
       '<a class="gh-btn gh-btn-ghost" href="' + TEL + '">Call ' + PHONE + '</a>' +
-      '<a class="gh-btn gh-btn-ghost" href="' + mailto(h.address) + '">Email ' + WHO + '</a>' +
-      '<p class="small">Calls and emails about homes for sale go to ' + WHO + ' at GPM Sales and Management: ' + EMAIL + '</p></aside></div>' +
+      '<a class="gh-btn gh-btn-ghost" href="' + mailto(h.address) + '">Email us</a>' +
+      '<p class="small">Calls about homes for sale go to ' + WHO + ' at GPM Sales and Management. Email: ' + EMAIL + '</p></aside></div>' +
       (sold ? '' : '<div class="gh-bar"><span class="gh-rent">' + esc(priceLine(h)) + '</span>' +
       '<a class="gh-btn gh-btn-ghost" href="' + TEL + '">Call</a><a class="gh-btn gh-btn-gold gh-ask-btn" href="/contact-us/">Ask</a></div>');
   }

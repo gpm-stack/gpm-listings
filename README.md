@@ -18,5 +18,5 @@ The Homes for Sale page on goodpropertymanager.com. It is separate from Homes fo
 - Photos go in `docs/for-sale/<house>/` and are named in the house's `photos` list.
 - Each house has a `status`: `available`, `under-contract`, or `sold`. Change `checked` (and `updated_at` at the top) to today's date whenever someone confirms the list is still right. The page shows that date as "Last checked".
 - Optional for a house: `tenant` (true or false), `rent`, `lease_ends`, `youtube` (the video's id), `description` (a list of paragraphs), and `packet` (true shows "Send me the deal packet").
-- Every house page shows the notice "By appointment only. Please do not go to the property without an appointment." with TJ Pierce's number, (601) 317-6565, and his email, tjpiercegpm@gmail.com. Calls and emails about homes for sale go to him, not the office line.
+- Every house page shows the notice "By appointment only. Please do not go to the property without an appointment." with TJ Pierce's number, (601) 317-6565, and the company email, supportgpm@gmail.com. Calls about homes for sale go to TJ, not the office line.
 - "Ask about this home" opens the same Carrot form Homes for Rent uses (form 14), with the address already typed in, so questions arrive where website leads already go.
