@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-02",
+  "updated_at": "2026-12-05",
   "homes": [
     {
       "slug": "1020-1022-voorhees-ave",
       "street": "1020-1022 Voorhees Ave",
       "address": "1020-1022 Voorhees Ave, Jackson, MS 39209",
-      "status": "available",
+      "status": "under-contract",
       "price": "$79,900",
       "beds": "4",
       "baths": "2",
@@ -30,42 +30,7 @@
         "GPM already manages this property, so the tenant and the manager can stay in place."
       ],
       "packet": true,
-      "checked": "2026-12-02"
-    },
-    {
-      "slug": "335-naples-rd",
-      "street": "335 Naples Rd",
-      "address": "335 Naples Rd, Jackson, MS 39206",
-      "status": "available",
-      "price": "$99,900",
-      "beds": "3",
-      "baths": "2",
-      "sqft": "1,418",
-      "year_built": "1951",
-      "type": "Single-family",
-      "tenant": false,
-      "rent": "",
-      "lease_ends": "",
-      "youtube": "",
-      "photos": [
-        "for-sale/335-naples-rd/01.jpg",
-        "for-sale/335-naples-rd/02.jpg",
-        "for-sale/335-naples-rd/03.jpg",
-        "for-sale/335-naples-rd/04.jpg",
-        "for-sale/335-naples-rd/05.jpg",
-        "for-sale/335-naples-rd/06.jpg",
-        "for-sale/335-naples-rd/07.jpg",
-        "for-sale/335-naples-rd/08.jpg",
-        "for-sale/335-naples-rd/09.jpg",
-        "for-sale/335-naples-rd/10.jpg",
-        "for-sale/335-naples-rd/11.jpg",
-        "for-sale/335-naples-rd/12.jpg",
-        "for-sale/335-naples-rd/13.jpg",
-        "for-sale/335-naples-rd/14.jpg"
-      ],
-      "description": [],
-      "packet": true,
-      "checked": "2026-12-02"
+      "checked": "2026-12-05"
     }
   ]
 }
