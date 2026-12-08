@@ -1,44 +1,6 @@
 {
- "updated_at": "2026-11-27T21:13:25+00:00",
+ "updated_at": "2026-12-08T18:14:16+00:00",
  "homes": [
-  {
-   "uid": "460dd15b-1a69-4866-85ae-a87d63fa0f73",
-   "slug": "5457-mimosa-drive",
-   "title": "Recently Renovated Home | Comfortable Living in the 39206 Area",
-   "address": "5457 Mimosa Drive, Jackson, MS 39206",
-   "street": "5457 Mimosa Drive",
-   "rent": "$1,295",
-   "bed_bath": "3 bd / 2 ba",
-   "sqft": "",
-   "available": "NOW",
-   "photos": [
-    "https://images.cdn.appfolio.com/goodpm/images/6d3505af-3ffb-430f-a77c-b6a95c004b39/large.jpg",
-    "https://images.cdn.appfolio.com/goodpm/images/d04c0f2a-ef6e-47ed-8fdb-26e6ccca59b7/large.jpg",
-    "https://images.cdn.appfolio.com/goodpm/images/e04876b0-335f-41e0-b05b-6cf4b4036d45/large.jpg",
-    "https://images.cdn.appfolio.com/goodpm/images/9e8a98c0-74b8-46bc-8b8b-e97d97612fd5/large.jpg",
-    "https://images.cdn.appfolio.com/goodpm/images/2593f948-5c89-4bfe-8781-cd30e5fb562d/large.jpg",
-    "https://images.cdn.appfolio.com/goodpm/images/06a6c911-e79a-45c1-b656-4e71e07735d4/large.jpg",
-    "https://images.cdn.appfolio.com/goodpm/images/49549673-b221-447e-a662-9317342f79b3/large.jpg",
-    "https://images.cdn.appfolio.com/goodpm/images/04af3321-3527-40ff-818e-46b4a38f0c15/large.jpg",
-    "https://images.cdn.appfolio.com/goodpm/images/7f2ac8dc-4509-493a-b857-721657a8db1a/large.jpg",
-    "https://images.cdn.appfolio.com/goodpm/images/26f11806-5426-41ba-abb8-15db910f5060/large.jpg",
-    "https://images.cdn.appfolio.com/goodpm/images/aa1d309c-8405-422d-9ac7-722cd43f0128/large.jpg"
-   ],
-   "youtube": "4gR3z3Jimu4",
-   "description": [
-    "Welcome Home",
-    "Recently renovated home at 5457 Mimosa Drive in Jackson, ready for its next tenant. The home offers comfortable living space in the 39206 area, with fresh interior paint, sheetrock repairs, updated flooring and trim, new countertops, and windows repaired and sealed.",
-    "Home Features\n- Recently renovated interior\n- Fresh interior paint\n- Sheetrock repairs completed\n- Updated flooring and trim\n- New countertops\n- Windows repaired and sealed\n- Located in Jackson, MS 39206",
-    "Rental Requirements\n- $50 application fee\n- $1,000 security deposit\n- Credit and background check\n- Renters insurance recommended",
-    "Housing Assistance\nHousing vouchers are welcome. Voucher holders, bring your RTA packet so we can move the process along.",
-    "Apply today.",
-    "Rental Terms\nRent: $1,295/month\nApplication Fee: $50\nSecurity Deposit: $1,000\nAvailable: Now"
-   ],
-   "deposit": "$1,000",
-   "application_fee": "$50",
-   "apply_url": "https://goodpm.appfolio.com/listings/rental_applications/new?listable_uid=460dd15b-1a69-4866-85ae-a87d63fa0f73&source=Website",
-   "appfolio_url": "https://goodpm.appfolio.com/listings/detail/460dd15b-1a69-4866-85ae-a87d63fa0f73"
-  },
   {
    "uid": "2ee8aa06-ac1c-40f9-b1e4-ec0beb66648c",
    "slug": "3122-oak-forest-drive",
@@ -280,6 +242,44 @@
    "application_fee": "$50",
    "apply_url": "https://goodpm.appfolio.com/listings/rental_applications/new?listable_uid=18c68b09-490d-4206-8b1a-5a2d32ea8d08&source=Website",
    "appfolio_url": "https://goodpm.appfolio.com/listings/detail/18c68b09-490d-4206-8b1a-5a2d32ea8d08"
+  },
+  {
+   "uid": "9b99a66c-c847-48a2-aee4-d429ea4bb05f",
+   "slug": "3172-terry-road",
+   "title": "Move-In Ready 2BR/1BA Home in South Jackson | Hardwood Floors & Central Air",
+   "address": "3172 Terry Road, Jackson, MS 39212",
+   "street": "3172 Terry Road",
+   "rent": "$995",
+   "bed_bath": "2 bd / 1 ba",
+   "sqft": "",
+   "available": "NOW",
+   "photos": [
+    "https://images.cdn.appfolio.com/goodpm/images/fbb6f161-4e44-41b0-89dc-cc33b6445a47/large.jpg",
+    "https://images.cdn.appfolio.com/goodpm/images/cf0a112a-79ce-4fe0-894b-deade803c091/large.jpg",
+    "https://images.cdn.appfolio.com/goodpm/images/abf214f7-7705-4c99-9e44-2ed8df129dc3/large.jpg",
+    "https://images.cdn.appfolio.com/goodpm/images/2f4814a0-edf1-48f8-939d-005ecb70816f/large.jpg",
+    "https://images.cdn.appfolio.com/goodpm/images/51dbcbc0-23e2-44c6-a1cf-261cbb613de5/large.jpg",
+    "https://images.cdn.appfolio.com/goodpm/images/c366f88f-8753-4cfc-bd03-10a66aae552a/large.jpg",
+    "https://images.cdn.appfolio.com/goodpm/images/95c01f7e-f5ff-46d9-87f8-7eaf8ffefd50/large.jpg",
+    "https://images.cdn.appfolio.com/goodpm/images/2ccc9821-a1e5-44af-ad81-926a1687865b/large.jpg",
+    "https://images.cdn.appfolio.com/goodpm/images/618ef509-981d-4803-b67c-2e19f4bd0786/large.jpg",
+    "https://images.cdn.appfolio.com/goodpm/images/40be19cd-187c-43c3-9ba1-996cb9fbb724/large.jpg",
+    "https://images.cdn.appfolio.com/goodpm/images/7d114d80-fa3c-4e6f-9d84-dad134693a92/large.jpg",
+    "https://images.cdn.appfolio.com/goodpm/images/c7ecc0eb-18ae-459b-922e-b60b364bc543/large.jpg",
+    "https://images.cdn.appfolio.com/goodpm/images/f42ee42b-c9d8-4df9-8186-bc0aa1139cd1/large.jpg",
+    "https://images.cdn.appfolio.com/goodpm/images/aa1d309c-8405-422d-9ac7-722cd43f0128/large.jpg"
+   ],
+   "youtube": null,
+   "description": [
+    "Welcome Home\nThis 2-bedroom, 1-bath home offers comfortable living with hardwood floors, a separate dining room, and a convenient South Jackson location.\nConveniently located in the 39212 area, you'll enjoy easy access to shopping, restaurants, schools, parks, and major highways, making commuting throughout the Jackson metro area simple.",
+    "Home Features\n2 bedrooms\n1 full bathroom\nCentral heating and air conditioning\nGas stove\nHardwood floors\nCeiling fans\nSeparate dining room\nUpdated kitchen countertops\nBackyard",
+    "Utilities\nTenant is responsible for electricity, gas, water, and lawn care.\nAppliance Policy: Appliances may or may not be provided. Any appliances left in the home are offered as a convenience only. Tenants are responsible for providing and/or replacing appliances if they become non-functional during the lease term.",
+    "Rental Requirements\n$50 Application Fee. No application fee required until we run your background.\nMonthly household income must be at least 3\u00d7 the monthly rent for one occupant or 4\u00d7 the monthly rent for two working adults.\nCredit and background check required.\n$700 security deposit.\nRenters insurance is highly recommended.\nSmoke-free home.\nPets are generally not permitted but may be considered on a case-by-case basis depending on the type, size, and breed of the animal."
+   ],
+   "deposit": "$700",
+   "application_fee": "$50",
+   "apply_url": "https://goodpm.appfolio.com/listings/rental_applications/new?listable_uid=9b99a66c-c847-48a2-aee4-d429ea4bb05f&source=Website",
+   "appfolio_url": "https://goodpm.appfolio.com/listings/detail/9b99a66c-c847-48a2-aee4-d429ea4bb05f"
   },
   {
    "uid": "ff231041-8dc5-4e12-bc1d-2d8da07907d1",
