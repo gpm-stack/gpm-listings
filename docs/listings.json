@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-08T18:14:16+00:00",
+ "updated_at": "2026-12-09T03:47:23+00:00",
  "homes": [
   {
    "uid": "2ee8aa06-ac1c-40f9-b1e4-ec0beb66648c",
@@ -244,6 +244,39 @@
    "appfolio_url": "https://goodpm.appfolio.com/listings/detail/18c68b09-490d-4206-8b1a-5a2d32ea8d08"
   },
   {
+   "uid": "ff231041-8dc5-4e12-bc1d-2d8da07907d1",
+   "slug": "2700-mcdowell-road-extension",
+   "title": "3Bed 1Bath Home",
+   "address": "2700 McDowell Road Extension, Apt. A, Jackson, MS 39204",
+   "street": "2700 McDowell Road Extension",
+   "rent": "$895",
+   "bed_bath": "3 bd / 1 ba",
+   "sqft": "1,025",
+   "available": "NOW",
+   "photos": [
+    "https://images.cdn.appfolio.com/goodpm/images/38836879-4aef-4c08-ad1d-8f245f654abb/large.png",
+    "https://images.cdn.appfolio.com/goodpm/images/23e5e77c-cb92-4362-866e-419fe4b6d88b/large.jpeg",
+    "https://images.cdn.appfolio.com/goodpm/images/3e28acd3-fff4-4f16-aaaa-742e1d8388d1/large.jpeg",
+    "https://images.cdn.appfolio.com/goodpm/images/04f1ac32-eb9a-4e8c-bf4b-6ba9d1358c0f/large.jpeg",
+    "https://images.cdn.appfolio.com/goodpm/images/8684e563-c95c-49a7-bd30-fecfe12fae2e/large.jpeg",
+    "https://images.cdn.appfolio.com/goodpm/images/711437aa-f730-4a38-93e2-605b9808d62d/large.jpeg",
+    "https://images.cdn.appfolio.com/goodpm/images/f7913d4c-29f4-4315-972d-915a5abcb5df/large.jpeg",
+    "https://images.cdn.appfolio.com/goodpm/images/aa1d309c-8405-422d-9ac7-722cd43f0128/large.jpg"
+   ],
+   "youtube": "ab_rVdqaKfA",
+   "description": [
+    "3 Bedroom, 1 Bath home available now in Jackson, MS!",
+    "Tenant is responsible for electricity, gas, water, and lawn care, as applicable to the property.",
+    "Appliance Policy: Appliances may or may not be provided. Any appliances left in the home are offered as-is.",
+    "Rental Requirements\n- $50 application fee. No application fee is required until we are ready to process your background check.\n- Monthly household income must be at least 3x the monthly rent for one occupant or 4x the monthly rent for two or more occupants.\n- Credit and background check required.\n- $995 security deposit.\n- Renters insurance is highly recommended.\n- Smoke-free home.\n- Pets are generally not permitted but may be considered on a case-by-case basis, subject to approval.",
+    "If you're looking for a home that combines comfort, convenience, and a great location, this home is one you won't want to miss. Apply today!"
+   ],
+   "deposit": "$995",
+   "application_fee": "$50",
+   "apply_url": "https://goodpm.appfolio.com/listings/rental_applications/new?listable_uid=ff231041-8dc5-4e12-bc1d-2d8da07907d1&source=Website",
+   "appfolio_url": "https://goodpm.appfolio.com/listings/detail/ff231041-8dc5-4e12-bc1d-2d8da07907d1"
+  },
+  {
    "uid": "9b99a66c-c847-48a2-aee4-d429ea4bb05f",
    "slug": "3172-terry-road",
    "title": "Move-In Ready 2BR/1BA Home in South Jackson | Hardwood Floors & Central Air",
@@ -280,39 +313,6 @@
    "application_fee": "$50",
    "apply_url": "https://goodpm.appfolio.com/listings/rental_applications/new?listable_uid=9b99a66c-c847-48a2-aee4-d429ea4bb05f&source=Website",
    "appfolio_url": "https://goodpm.appfolio.com/listings/detail/9b99a66c-c847-48a2-aee4-d429ea4bb05f"
-  },
-  {
-   "uid": "ff231041-8dc5-4e12-bc1d-2d8da07907d1",
-   "slug": "2700-mcdowell-road-extension",
-   "title": "3Bed 1Bath Home",
-   "address": "2700 McDowell Road Extension, Apt. A, Jackson, MS 39204",
-   "street": "2700 McDowell Road Extension",
-   "rent": "$895",
-   "bed_bath": "3 bd / 1 ba",
-   "sqft": "1,025",
-   "available": "NOW",
-   "photos": [
-    "https://images.cdn.appfolio.com/goodpm/images/38836879-4aef-4c08-ad1d-8f245f654abb/large.png",
-    "https://images.cdn.appfolio.com/goodpm/images/23e5e77c-cb92-4362-866e-419fe4b6d88b/large.jpeg",
-    "https://images.cdn.appfolio.com/goodpm/images/3e28acd3-fff4-4f16-aaaa-742e1d8388d1/large.jpeg",
-    "https://images.cdn.appfolio.com/goodpm/images/04f1ac32-eb9a-4e8c-bf4b-6ba9d1358c0f/large.jpeg",
-    "https://images.cdn.appfolio.com/goodpm/images/8684e563-c95c-49a7-bd30-fecfe12fae2e/large.jpeg",
-    "https://images.cdn.appfolio.com/goodpm/images/711437aa-f730-4a38-93e2-605b9808d62d/large.jpeg",
-    "https://images.cdn.appfolio.com/goodpm/images/f7913d4c-29f4-4315-972d-915a5abcb5df/large.jpeg",
-    "https://images.cdn.appfolio.com/goodpm/images/aa1d309c-8405-422d-9ac7-722cd43f0128/large.jpg"
-   ],
-   "youtube": "ab_rVdqaKfA",
-   "description": [
-    "3 Bedroom, 1 Bath home available now in Jackson, MS!",
-    "Tenant is responsible for electricity, gas, water, and lawn care, as applicable to the property.",
-    "Appliance Policy: Appliances may or may not be provided. Any appliances left in the home are offered as-is.",
-    "Rental Requirements\n- $50 application fee. No application fee is required until we are ready to process your background check.\n- Monthly household income must be at least 3x the monthly rent for one occupant or 4x the monthly rent for two or more occupants.\n- Credit and background check required.\n- $995 security deposit.\n- Renters insurance is highly recommended.\n- Smoke-free home.\n- Pets are generally not permitted but may be considered on a case-by-case basis, subject to approval.",
-    "If you're looking for a home that combines comfort, convenience, and a great location, this home is one you won't want to miss. Apply today!"
-   ],
-   "deposit": "$995",
-   "application_fee": "$50",
-   "apply_url": "https://goodpm.appfolio.com/listings/rental_applications/new?listable_uid=ff231041-8dc5-4e12-bc1d-2d8da07907d1&source=Website",
-   "appfolio_url": "https://goodpm.appfolio.com/listings/detail/ff231041-8dc5-4e12-bc1d-2d8da07907d1"
   },
   {
    "uid": "19d947b1-3f21-471c-a49b-9ec334053397",
