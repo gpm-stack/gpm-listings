@@ -6,6 +6,7 @@ Keeps the Homes for Rent page on goodpropertymanager.com in sync with GPM's AppF
 - `.github/workflows/sync.yml` runs that every 3 hours. To refresh right away: **Actions → Sync AppFolio listings → Run workflow**.
 - `docs/gpm-listings.js` draws the listings grid and each home's page on the website. The Carrot page only loads this script.
 - If AppFolio can't be read, the sync fails without changing anything, so the website keeps the last good list. GitHub emails the account owner when a run fails.
+- **To take a leased home off right away:** unpost it in AppFolio first. AppFolio's public page can keep showing it for up to two hours, and a sync in that time would put it back. So also add the home to `sync/hold.json` (its `uid` from `docs/listings.json`, its address, and an `until` date a day or two out) and delete it from `docs/listings.json`. The sync leaves out any home on hold. A hold ends by itself after its `until` date, and old holds can be deleted from the file at any time.
 
 Apply buttons go to AppFolio's application. Everything else (photos, video tours, details) stays on goodpropertymanager.com.
 

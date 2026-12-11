@@ -3,14 +3,38 @@
 Run by the GitHub Actions schedule. If AppFolio can't be read or looks different
 than expected, this exits with an error and leaves the published file untouched,
 so the website keeps showing the last good list.
+
+sync/hold.json is a short list of homes to leave off the website for a few days,
+even if AppFolio's public page still shows them (it can lag after a home is
+unposted). Each hold ends by itself after its "until" date.
 """
 import json, os, re, sys
-from datetime import datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 
 sys.path.insert(0, os.path.dirname(__file__))
 from scrape import scrape  # noqa: E402
 
 OUT = os.path.join(os.path.dirname(__file__), '..', 'docs', 'listings.json')
+HOLD = os.path.join(os.path.dirname(__file__), 'hold.json')
+CENTRAL = timezone(timedelta(hours=-6))  # Jackson, MS. An hour off in summer, which does not matter for a date.
+
+
+def held(today=None):
+    """Homes on hold today, as {uid: hold}. A hold counts through its "until" date, then stops.
+
+    No hold.json means no holds. A hold.json that can't be read is an error, so the
+    run fails and the website keeps the last good list instead of putting a home back.
+    """
+    if not os.path.exists(HOLD):
+        return {}
+    today = today or datetime.now(CENTRAL).date()
+    out = {}
+    for h in json.load(open(HOLD))['holds']:
+        if date.fromisoformat(h['until']) >= today:
+            out[h['uid']] = h
+        else:
+            print(f"Hold ended {h['until']}, no longer applied: {h.get('address', h['uid'])}")
+    return out
 
 
 def slug(address):
@@ -38,8 +62,12 @@ def term(terms, label):
 
 def main():
     data = scrape()
+    hold = held()
     homes = []
     for l in data['listings']:
+        if l['uid'] in hold:
+            print(f"On hold until {hold[l['uid']]['until']}, left off the website: {l['address']}")
+            continue
         homes.append({
             'uid': l['uid'],
             'slug': slug(l['address']),
