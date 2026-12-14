@@ -305,6 +305,26 @@
     return '<div class="gh-intro"><h1>Homes for rent in Jackson, MS</h1><p>We couldn&rsquo;t load our listings just now.</p></div><p><a class="gh-btn gh-btn-navy" href="' + APPFOLIO + '" target="_blank" rel="noopener">See available homes</a></p>';
   }
 
+  /* Tell search engines which page this is. Carrot sends the same page for every ?home= address, and that page
+     says "the real page is /houses-for-rent/", so Google files each home as a copy and leaves it out.
+     A home on the list names its own address as the real page and gets its own description.
+     A home that is gone, or an address that never existed, asks not to be indexed (this script cannot answer
+     "not found"), and drops the "real page" tag so the request cannot be read as being about /houses-for-rent/. */
+  function forSearch(h) {
+    var head = document.head;
+    function one(sel, tag, attr, val) { var el = head.querySelector(sel); if (!el) { el = document.createElement(tag); el.setAttribute(attr, val); head.appendChild(el); } return el; }
+    var canon = head.querySelector('link[rel="canonical"]');
+    if (!h) {
+      if (canon) canon.parentNode.removeChild(canon);
+      one('meta[name="robots"]', 'meta', 'name', 'robots').setAttribute('content', 'noindex, follow');
+      return;
+    }
+    (canon || one('link[rel="canonical"]', 'link', 'rel', 'canonical')).setAttribute('href', location.origin + homeUrl(h));
+    var city = ((h.address || '').split(',').slice(-2, -1)[0] || 'Jackson').trim();
+    one('meta[name="description"]', 'meta', 'name', 'description').setAttribute('content',
+      [h.street + ', ' + city + ' MS: home for rent' + (h.rent ? ', ' + h.rent + ' a month' : ''), specs(h), availability(h), 'See photos and apply online with Good Property Management'].filter(Boolean).join('. ') + '.');
+  }
+
   function mount() {
     var root = document.getElementById('gpm-listings');
     if (!root) { root = document.createElement('div'); root.id = 'gpm-listings'; (script && script.parentNode ? script.parentNode : document.body).insertBefore(root, script || null); }
@@ -318,6 +338,7 @@
         if (!want) { root.innerHTML = grid(data); wireGrid(root, data); return; }
         var h = data.homes.filter(function (x) { return x.slug === want; })[0];
         root.innerHTML = h ? detail(h, data) : gone();
+        forSearch(h);
         if (h) document.title = h.street + ', ' + ((h.address || '').split(',').slice(-2, -1)[0] || 'Jackson').trim() + ' MS | ' + h.rent + '/mo Home for Rent | GPM';
         if (h) { wireVideo(root); wireQual(root, data, h); }
         if (h && wireAsk(root, h)) return;
