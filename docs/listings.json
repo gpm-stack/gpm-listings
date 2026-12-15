@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-11T22:10:40+00:00",
+ "updated_at": "2026-12-15T18:20:51+00:00",
  "homes": [
   {
    "uid": "2ee8aa06-ac1c-40f9-b1e4-ec0beb66648c",
@@ -203,6 +203,43 @@
    "appfolio_url": "https://goodpm.appfolio.com/listings/detail/18c68b09-490d-4206-8b1a-5a2d32ea8d08"
   },
   {
+   "uid": "66fc347a-3be3-40ae-b3f1-c3cdc9e5f419",
+   "slug": "639-belvedere-road",
+   "title": "2Bed 1bath in Broadmoor",
+   "address": "639 Belvedere Road, Jackson, MS 39206",
+   "street": "639 Belvedere Road",
+   "rent": "$995",
+   "bed_bath": "2 bd / 1 ba",
+   "sqft": "",
+   "available": "NOW",
+   "photos": [
+    "https://images.cdn.appfolio.com/goodpm/images/a2d9f453-0fea-4155-b7c4-92d7b86a3993/large.jpeg",
+    "https://images.cdn.appfolio.com/goodpm/images/64e0959a-42f2-4aee-8867-b6f66dfc68d0/large.jpg",
+    "https://images.cdn.appfolio.com/goodpm/images/d3336f94-711b-48f0-80ff-586fbc59ddbb/large.jpg",
+    "https://images.cdn.appfolio.com/goodpm/images/c4b2eb38-4aa6-404d-887a-9ce01341f565/large.jpg",
+    "https://images.cdn.appfolio.com/goodpm/images/c78b140c-fb71-4ee4-a858-a6cf737e6e06/large.jpg",
+    "https://images.cdn.appfolio.com/goodpm/images/f5b2a472-4399-4cc0-ab28-fefd151f8d68/large.jpg",
+    "https://images.cdn.appfolio.com/goodpm/images/31cd8205-0ac2-4117-aefe-d14eaaa05e1f/large.jpg",
+    "https://images.cdn.appfolio.com/goodpm/images/f6019a77-02b9-4d9f-a72c-8883cd0a5cfb/large.jpg",
+    "https://images.cdn.appfolio.com/goodpm/images/509ba47e-2cf5-4de9-83ed-eebf20f752b4/large.jpg",
+    "https://images.cdn.appfolio.com/goodpm/images/cac16a37-1ccb-4467-bbc8-4a615cfa3acb/large.jpg",
+    "https://images.cdn.appfolio.com/goodpm/images/0b02c047-4415-4801-a70d-e951533eae71/large.jpg",
+    "https://images.cdn.appfolio.com/goodpm/images/aa1d309c-8405-422d-9ac7-722cd43f0128/large.jpg"
+   ],
+   "youtube": null,
+   "description": [
+    "2 bedroom, 1 bathroom home in North Jackson, ready for its next tenant. The home offers comfortable living space, new flooring throughout, and a covered carport.",
+    "Home Features\n- 2 bedrooms, 1 bathrooms\n- Ceiling fans\n- Washer and dryer hookups\n- Central heating and air conditioning",
+    "Utilities\nAll utilities are the tenant's responsibility.",
+    "Appliance Policy: Appliances may or may not be provided. Any appliances left in the home are offered as a convenience only. Tenants are responsible for providing and/or replacing appliances if they become non-functional during the lease term.",
+    "Rental Requirements\n- $50 application fee\n- Household income of 3 times the rent for one working adult, or 4 times for two working adults\n- Credit and background check\n- $700 security deposit\n- Renters insurance recommended\n- Smoke-free home\n- Pets generally not permitted"
+   ],
+   "deposit": "$700",
+   "application_fee": "$50",
+   "apply_url": "https://goodpm.appfolio.com/listings/rental_applications/new?listable_uid=66fc347a-3be3-40ae-b3f1-c3cdc9e5f419&source=Website",
+   "appfolio_url": "https://goodpm.appfolio.com/listings/detail/66fc347a-3be3-40ae-b3f1-c3cdc9e5f419"
+  },
+  {
    "uid": "ff231041-8dc5-4e12-bc1d-2d8da07907d1",
    "slug": "2700-mcdowell-road-extension",
    "title": "3Bed 1Bath Home",
@@ -227,10 +264,10 @@
     "3 Bedroom, 1 Bath home available now in Jackson, MS!",
     "Tenant is responsible for electricity, gas, water, and lawn care, as applicable to the property.",
     "Appliance Policy: Appliances may or may not be provided. Any appliances left in the home are offered as-is.",
-    "Rental Requirements\n- $50 application fee. No application fee is required until we are ready to process your background check.\n- Monthly household income must be at least 3x the monthly rent for one occupant or 4x the monthly rent for two or more occupants.\n- Credit and background check required.\n- $995 security deposit.\n- Renters insurance is highly recommended.\n- Smoke-free home.\n- Pets are generally not permitted but may be considered on a case-by-case basis, subject to approval.",
+    "Rental Requirements\n- $50 application fee. No application fee is required until we are ready to process your background check.\n- Monthly household income must be at least 3x the monthly rent for one occupant or 4x the monthly rent for two or more occupants.\n- Credit and background check required.\n- $700 security deposit.\n- Renters insurance is highly recommended.\n- Smoke-free home.\n- Pets are generally not permitted but may be considered on a case-by-case basis, subject to approval.",
     "If you're looking for a home that combines comfort, convenience, and a great location, this home is one you won't want to miss. Apply today!"
    ],
-   "deposit": "$995",
+   "deposit": "$700",
    "application_fee": "$50",
    "apply_url": "https://goodpm.appfolio.com/listings/rental_applications/new?listable_uid=ff231041-8dc5-4e12-bc1d-2d8da07907d1&source=Website",
    "appfolio_url": "https://goodpm.appfolio.com/listings/detail/ff231041-8dc5-4e12-bc1d-2d8da07907d1"
