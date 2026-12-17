@@ -11,6 +11,8 @@
   // Carrot form "Question About This Property". When the page includes it, "Ask about this home" opens it with the address filled in.
   var ASK_FORM_ID = 14;
   var FILTER_KEY = 'gpmHomeFilters';
+  // The address of the list of homes. A home's own page (see mount) names the list's address; every other page is the list itself.
+  var LIST = location.pathname;
 
   var CSS = [
     'body:has(.gh) .page-header, body:has(.gh) .entry-share { display: none !important; }',
@@ -102,7 +104,7 @@
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function specs(h) { return [h.bed_bath ? h.bed_bath.replace(' / ', ' · ') : '', h.sqft ? h.sqft + ' sq ft' : ''].filter(Boolean).join(' · '); }
   function availability(h) { var a = (h.available || '').trim(); return !a || /^now$/i.test(a) ? 'Available now' : 'Available ' + a; }
-  function homeUrl(h) { return location.pathname + '?home=' + encodeURIComponent(h.slug); }
+  function homeUrl(h) { return LIST + '?home=' + encodeURIComponent(h.slug); }
   function updated(iso) {
     try { return new Date(iso).toLocaleString('en-US', { timeZone: 'America/Chicago', month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit' }); }
     catch (e) { return ''; }
@@ -237,7 +239,7 @@
     var cost = rentN && depN ? '<div class="gh-cost"><div class="gh-cost-top"><span>Estimated move-in cost</span><b>' + money(rentN + depN) + '</b></div>' +
       '<p class="small">First month&rsquo;s rent (' + money(rentN) + ') plus the security deposit (' + money(depN) + '). You pay the deposit only after you&rsquo;re approved. The $50 application fee per adult is separate.</p></div>' : '';
     var desc = h.description.map(function (p) { return '<p>' + esc(p).replace(/\n/g, '<br>') + '</p>'; }).join('');
-    return '<a class="gh-back" href="' + location.pathname + '">&larr; All homes for rent</a>' +
+    return '<a class="gh-back" href="' + LIST + '">&larr; All homes for rent</a>' +
       '<div class="gh-head"><h1>' + esc(h.street) + '</h1><p class="sub">' + esc(h.address) + '</p>' +
       '<div class="gh-facts"><span class="gh-rent">' + esc(h.rent) + '<small> /month</small></span><span>' + esc(specs(h)) + '</span></div></div>' +
       '<div class="gh-gallery">' + video + gallery + '</div><p class="gh-hint">' + (h.youtube ? 'Video tour and ' : '') + h.photos.length + ' photos. Swipe or scroll to see them all.</p>' +
@@ -298,7 +300,7 @@
   }
 
   function gone() {
-    return '<a class="gh-back" href="' + location.pathname + '">&larr; All homes for rent</a><div class="gh-box"><h2>This home is no longer available</h2><p>It may have been rented. See the homes available now, or call <a href="' + TEL + '">' + PHONE + '</a>.</p><p><a class="gh-btn gh-btn-navy" href="' + location.pathname + '">See available homes</a></p></div>';
+    return '<a class="gh-back" href="' + LIST + '">&larr; All homes for rent</a><div class="gh-box"><h2>This home is no longer available</h2><p>It may have been rented. See the homes available now, or call <a href="' + TEL + '">' + PHONE + '</a>.</p><p><a class="gh-btn gh-btn-navy" href="' + LIST + '">See available homes</a></p></div>';
   }
 
   function fallback() {
@@ -309,13 +311,16 @@
      says "the real page is /houses-for-rent/", so Google files each home as a copy and leaves it out.
      A home on the list names its own address as the real page and gets its own description.
      A home that is gone, or an address that never existed, asks not to be indexed (this script cannot answer
-     "not found"), and drops the "real page" tag so the request cannot be read as being about /houses-for-rent/. */
-  function forSearch(h) {
+     "not found"), and drops the "real page" tag so the request cannot be read as being about /houses-for-rent/.
+     A home's own page (own) is a real Carrot page: Carrot already sends its own address, title and description,
+     and Google says a script should not change those. So there this only asks not to be indexed once the home is gone. */
+  function forSearch(h, own) {
     var head = document.head;
     function one(sel, tag, attr, val) { var el = head.querySelector(sel); if (!el) { el = document.createElement(tag); el.setAttribute(attr, val); head.appendChild(el); } return el; }
     var canon = head.querySelector('link[rel="canonical"]');
+    if (own && h) return;
     if (!h) {
-      if (canon) canon.parentNode.removeChild(canon);
+      if (canon && !own) canon.parentNode.removeChild(canon);
       one('meta[name="robots"]', 'meta', 'name', 'robots').setAttribute('content', 'noindex, follow');
       return;
     }
@@ -329,17 +334,20 @@
     var root = document.getElementById('gpm-listings');
     if (!root) { root = document.createElement('div'); root.id = 'gpm-listings'; (script && script.parentNode ? script.parentNode : document.body).insertBefore(root, script || null); }
     root.className = 'gh';
+    // A home's own page: <div id="gpm-listings" data-home="the-home's-slug" data-list="/houses-for-rent/">. It shows that one home.
+    var own = root.getAttribute('data-home');
+    if (root.getAttribute('data-list')) LIST = root.getAttribute('data-list');
     var style = document.createElement('style'); style.textContent = CSS; document.head.appendChild(style);
     root.innerHTML = '<p class="gh-loading">Loading homes&hellip;</p>';
     fetch(BASE + 'listings.json?t=' + Math.floor(Date.now() / 300000), { cache: 'no-store' })
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(function (data) {
-        var want = new URLSearchParams(location.search).get('home');
+        var want = own || new URLSearchParams(location.search).get('home');
         if (!want) { root.innerHTML = grid(data); wireGrid(root, data); return; }
         var h = data.homes.filter(function (x) { return x.slug === want; })[0];
         root.innerHTML = h ? detail(h, data) : gone();
-        forSearch(h);
-        if (h) document.title = h.street + ', ' + ((h.address || '').split(',').slice(-2, -1)[0] || 'Jackson').trim() + ' MS | ' + h.rent + '/mo Home for Rent | GPM';
+        forSearch(h, !!own);
+        if (h && !own) document.title = h.street + ', ' + ((h.address || '').split(',').slice(-2, -1)[0] || 'Jackson').trim() + ' MS | ' + h.rent + '/mo Home for Rent | GPM';
         if (h) { wireVideo(root); wireQual(root, data, h); }
         if (h && wireAsk(root, h)) return;
         window.scrollTo(0, 0);
