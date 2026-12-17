@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-17T17:15:04+00:00",
+ "updated_at": "2026-12-17T21:22:10+00:00",
  "homes": [
   {
    "uid": "17a3031c-1626-4147-88ef-491c0736ed0d",
@@ -166,49 +166,6 @@
    "application_fee": "$50",
    "apply_url": "https://goodpm.appfolio.com/listings/rental_applications/new?listable_uid=01b5e933-1909-4de8-b443-2916e66b7491&source=Website",
    "appfolio_url": "https://goodpm.appfolio.com/listings/detail/01b5e933-1909-4de8-b443-2916e66b7491"
-  },
-  {
-   "uid": "3a893f35-b941-4b2a-9275-d4e4823e8404",
-   "slug": "3438-west-capitol-street",
-   "title": "Move-In Ready Home at 3438 West Capitol St., Jackson, MS 39209 | Convenient Jackson Location Welcome Home",
-   "address": "3438 West Capitol Street, Jackson, MS 39209",
-   "street": "3438 West Capitol Street",
-   "rent": "$995",
-   "bed_bath": "4 bd / 1.5 ba",
-   "sqft": "1,234",
-   "available": "NOW",
-   "photos": [
-    "https://images.cdn.appfolio.com/goodpm/images/e997918c-1f81-458a-81c9-b49d83b32fa9/large.jpg",
-    "https://images.cdn.appfolio.com/goodpm/images/f3c3fdbb-05b3-4c91-9ed1-a97ac2540233/large.jpg",
-    "https://images.cdn.appfolio.com/goodpm/images/b4469a8b-6336-47d8-b407-5b4c2be725a4/large.jpg",
-    "https://images.cdn.appfolio.com/goodpm/images/e067c16e-c91f-439c-ae54-06d236a5f508/large.jpg",
-    "https://images.cdn.appfolio.com/goodpm/images/dde7f5cd-4187-406c-928a-92884fefd008/large.jpg",
-    "https://images.cdn.appfolio.com/goodpm/images/41ca1dd2-4cae-4b68-a977-8c5f9cf872db/large.jpg",
-    "https://images.cdn.appfolio.com/goodpm/images/bdef4a73-d75e-420c-8d6e-46c1925f2551/large.jpg",
-    "https://images.cdn.appfolio.com/goodpm/images/50a56c6d-1371-474b-a523-3de058ec9cea/large.jpg",
-    "https://images.cdn.appfolio.com/goodpm/images/3cef22f5-442c-445e-8319-17aecd347f8c/large.jpg",
-    "https://images.cdn.appfolio.com/goodpm/images/8e13534b-b781-41d1-9424-f980c815b006/large.jpg",
-    "https://images.cdn.appfolio.com/goodpm/images/2a7fed80-24a0-46e2-b74c-89343abb9c2f/large.jpg",
-    "https://images.cdn.appfolio.com/goodpm/images/c1aacb28-cf1f-46c7-bf02-513e68754439/large.jpg",
-    "https://images.cdn.appfolio.com/goodpm/images/420e5465-b3d1-4e77-9ec9-d926e6be923c/large.jpg",
-    "https://images.cdn.appfolio.com/goodpm/images/aa1d309c-8405-422d-9ac7-722cd43f0128/large.jpg"
-   ],
-   "youtube": "CMGvE1IpST0",
-   "description": [
-    "Welcome to 3438 West Capitol St., Jackson, MS 39209, a comfortable single-family home offering practical living with convenient access to West Jackson and the surrounding metro area.",
-    "Located along the West Capitol Street corridor, this home provides convenient access to I-220, Highway 80, downtown Jackson, shopping, restaurants, schools, and other everyday services. The location offers straightforward access to several major routes throughout the Jackson area.",
-    "Home Features\nSingle-family home\nComfortable living areas\nFunctional floor plan\nOff-street parking\nConvenient access to major roads and highways\nAvailable for immediate occupancy\nUtilities",
-    "Tenant is responsible for electricity, gas, water, and lawn care.",
-    "Appliance Policy: Appliances may or may not be provided. Any appliances left in the home are offered as a convenience only. Tenants are responsible for providing and/or replacing appliances if they become non-functional during the lease term.",
-    "Housing Assistance",
-    "Housing Choice Vouchers and other qualifying rental assistance programs are welcome. All applicants are evaluated according to the same applicable screening criteria and rental requirements, consistent with fair housing laws.",
-    "Rental Requirements\n$50 application fee. No application fee is required until we are ready to process your background screening.\nMonthly household income must be at least 3\u00d7 the monthly rent for one occupant or 4\u00d7 the monthly rent for two working adults, subject to applicable rental assistance.\nCredit and background check required.\nRenters insurance is highly recommended.\nSmoke-free home.\nPets are generally not permitted but may be considered on a case-by-case basis depending on the type, size, and breed of the animal, subject to applicable laws regarding assistance animals.",
-    "Rental Terms\nRent: Contact for current rental rate\nApplication Fee: $50\nSecurity Deposit: Contact for current deposit\nAvailable: Now"
-   ],
-   "deposit": "$995",
-   "application_fee": "$50",
-   "apply_url": "https://goodpm.appfolio.com/listings/rental_applications/new?listable_uid=3a893f35-b941-4b2a-9275-d4e4823e8404&source=Website",
-   "appfolio_url": "https://goodpm.appfolio.com/listings/detail/3a893f35-b941-4b2a-9275-d4e4823e8404"
   },
   {
    "uid": "18c68b09-490d-4206-8b1a-5a2d32ea8d08",
