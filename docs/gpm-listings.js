@@ -338,7 +338,9 @@
     var own = root.getAttribute('data-home');
     if (root.getAttribute('data-list')) LIST = root.getAttribute('data-list');
     var style = document.createElement('style'); style.textContent = CSS; document.head.appendChild(style);
-    root.innerHTML = '<p class="gh-loading">Loading homes&hellip;</p>';
+    // A home's own page keeps the words Carrot sent about the home until the list arrives, and for good if it never does.
+    // Google's page test sometimes skips the list; it then still reads about the home, not an error message.
+    if (!own) root.innerHTML = '<p class="gh-loading">Loading homes&hellip;</p>';
     fetch(BASE + 'listings.json?t=' + Math.floor(Date.now() / 300000), { cache: 'no-store' })
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(function (data) {
@@ -352,7 +354,7 @@
         if (h && wireAsk(root, h)) return;
         window.scrollTo(0, 0);
       })
-      .catch(function () { root.innerHTML = fallback(); });
+      .catch(function () { if (!own) root.innerHTML = fallback(); });
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount); else mount();
