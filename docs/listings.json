@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-20T03:14:28+00:00",
+ "updated_at": "2026-12-21T20:18:59+00:00",
  "homes": [
   {
    "uid": "17a3031c-1626-4147-88ef-491c0736ed0d",
@@ -51,6 +51,46 @@
    "application_fee": "$50",
    "apply_url": "https://goodpm.appfolio.com/listings/rental_applications/new?listable_uid=17a3031c-1626-4147-88ef-491c0736ed0d&source=Website",
    "appfolio_url": "https://goodpm.appfolio.com/listings/detail/17a3031c-1626-4147-88ef-491c0736ed0d"
+  },
+  {
+   "uid": "6f656d08-c1c4-4749-85c5-51b50bbc2798",
+   "slug": "1826-wisteria-drive",
+   "title": "3Bed 2bath Home",
+   "address": "1826 Wisteria Drive, Jackson, MS 39204",
+   "street": "1826 Wisteria Drive",
+   "rent": "$1,195",
+   "bed_bath": "3 bd / 2 ba",
+   "sqft": "1,236",
+   "available": "NOW",
+   "photos": [
+    "https://images.cdn.appfolio.com/goodpm/images/297b4aef-d124-4246-b17c-cf3aeb32037e/large.png",
+    "https://images.cdn.appfolio.com/goodpm/images/23bfa5ac-0d85-49e5-bc30-952dca431467/large.jpg",
+    "https://images.cdn.appfolio.com/goodpm/images/9de3fa3e-ad4c-4c9e-ba97-211ca6bb84f2/large.jpg",
+    "https://images.cdn.appfolio.com/goodpm/images/6431b83e-e6f0-4abb-9706-d00f63ee2eee/large.jpg",
+    "https://images.cdn.appfolio.com/goodpm/images/3a9cb39d-3a27-46d5-a617-22dea3315ec4/large.jpg",
+    "https://images.cdn.appfolio.com/goodpm/images/629ad7e3-ddfe-4db9-9b13-4306dded1b0e/large.jpg",
+    "https://images.cdn.appfolio.com/goodpm/images/cb43eb48-a229-4e13-97ea-852a76c16e64/large.jpg",
+    "https://images.cdn.appfolio.com/goodpm/images/d969637f-9f68-40d8-8d1e-a5b76c79880e/large.jpg",
+    "https://images.cdn.appfolio.com/goodpm/images/75cef133-b410-4693-a27f-1b1ae55b8496/large.jpg",
+    "https://images.cdn.appfolio.com/goodpm/images/96eae9e6-b247-43e2-a83f-a5b1ea78219d/large.jpg",
+    "https://images.cdn.appfolio.com/goodpm/images/14a8476a-d969-4fc3-bc96-4220e478f6a2/large.jpg",
+    "https://images.cdn.appfolio.com/goodpm/images/e0ecd07f-3977-4023-9dd1-91b5fd895402/large.jpg",
+    "https://images.cdn.appfolio.com/goodpm/images/aea7797b-9664-476e-9f6e-e1739094c648/large.jpg",
+    "https://images.cdn.appfolio.com/goodpm/images/aff33043-61af-48e8-b3a6-1528d0ab1989/large.jpg",
+    "https://images.cdn.appfolio.com/goodpm/images/aa1d309c-8405-422d-9ac7-722cd43f0128/large.jpg"
+   ],
+   "youtube": "-i5Jm3_ffGg",
+   "description": [
+    "3-bedroom, 2-bath home",
+    "Home Features\n3 spacious bedrooms\n2 full bathrooms\nCentral heating and air conditioning",
+    "Tenant is responsible for electricity, gas, water, and lawn care.",
+    "Appliance Policy: Appliances may or may not be provided. Any appliances left in the home are offered as a convenience only. Tenants are responsible for providing and/or replacing appliances if they become non-functional during the lease term.",
+    "Rental Requirements\n- No application fee unless you are approved.\n- Monthly household income must be at least 3\u00d7 the monthly rent for one occupant or 4\u00d7 the monthly rent for two working adults.\nCredit and background check required.\n- $700 security deposit.\n- Renters insurance is required.\n- Smoke-free home.\n- Pets are generally not permitted but may be considered on a case-by-case basis depending on the type, size, and breed of the animal."
+   ],
+   "deposit": "$700",
+   "application_fee": "$50",
+   "apply_url": "https://goodpm.appfolio.com/listings/rental_applications/new?listable_uid=6f656d08-c1c4-4749-85c5-51b50bbc2798&source=Website",
+   "appfolio_url": "https://goodpm.appfolio.com/listings/detail/6f656d08-c1c4-4749-85c5-51b50bbc2798"
   },
   {
    "uid": "2ee8aa06-ac1c-40f9-b1e4-ec0beb66648c",
