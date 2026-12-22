@@ -18,7 +18,7 @@
       '#gpm-calc { --navy: #1e2a44; --gold: #c49a45; --gold-deep: #85621f; --ink: #1f2430; --muted: #5c6475; --line: #e1e4ea; --mist: #f4f5f8; --ok: #1d7a46; --ok-bg: #edf7f1; --no: #b3261e; --no-bg: #fbeeed; color: var(--ink); font-family: Figtree, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 16px; line-height: 1.5; margin: 28px 0; }',
       '#gpm-calc, #gpm-calc * { box-sizing: border-box; }',
       '#gpm-calc .gk-card { border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: #fff; box-shadow: 0 1px 2px rgba(30,42,68,.06), 0 14px 34px -14px rgba(30,42,68,.28); display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }',
-      '#gpm-calc .gk-in { padding: 26px 28px 30px; display: grid; gap: 22px; align-content: start; }',
+      '#gpm-calc .gk-in { padding: 26px 28px 30px; display: grid; gap: 22px; align-content: start; background: #fff; color: var(--ink); max-width: none; width: auto; margin: 0; border: 0; border-radius: 0; box-shadow: none; }',
       '#gpm-calc .gk-out { padding: 26px 28px 30px; background: var(--navy); color: #f2f3f6; display: grid; gap: 18px; align-content: start; }',
       '#gpm-calc fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: 12px; min-width: 0; }',
       '#gpm-calc legend { font-family: "Source Serif 4", Georgia, serif; font-weight: 700; font-size: 19px; color: var(--navy); padding: 0; margin: 0 0 4px; border: 0; width: auto; }',
@@ -105,7 +105,7 @@
   /* ---------- 1. Rental investment calculator ---------- */
   var investment = {
     html: function () {
-      return '<div class="gk-card"><form class="gk-in" novalidate>' +
+      return '<div class="gk-card"><div class="gk-in">' +
         '<fieldset><legend>Purchase and loan</legend><div class="gk-grid">' +
         field('price', 'Purchase price', 120000, { pre: '$', step: 1000 }) +
         field('down', 'Down payment', 20, { post: '%' }) +
@@ -128,7 +128,7 @@
         field('turn', 'Years between tenants', 3, { post: 'years', step: 0.5 }) +
         field('maint', 'Maintenance', 8, { post: '%', hint: 'of rent' }) +
         field('res', 'Reserve for roof, HVAC', 5, { post: '%', hint: 'of rent' }) +
-        '</div></details></form>' +
+        '</div></details></div>' +
         '<div class="gk-out" aria-live="polite">' +
         '<div class="gk-big"><span>Monthly cash flow</span><b data-o="cf"></b><em data-o="cfline"></em></div>' +
         '<div class="gk-stats"><div><span>Cash-on-cash return</span><b data-o="coc"></b></div><div><span>Cap rate</span><b data-o="cap"></b></div>' +
@@ -163,7 +163,7 @@
   /* ---------- 2. Vacancy loss calculator ---------- */
   var vacancy = {
     html: function () {
-      return '<div class="gk-card"><form class="gk-in" novalidate>' +
+      return '<div class="gk-card"><div class="gk-in">' +
         '<fieldset><legend>The vacancy</legend><div class="gk-grid">' +
         field('rent', 'Monthly rent', 1295, { pre: '$', step: 5 }) +
         field('days', 'Days vacant', 45, { post: 'days', step: 1 }) +
@@ -173,7 +173,7 @@
         field('tih', 'Taxes, insurance, HOA', 240, { pre: '$', post: '/mo', step: 10 }) +
         field('util', 'Utilities and lawn care', 150, { pre: '$', post: '/mo', step: 10 }) +
         field('turn', 'Turnover costs', 1200, { pre: '$', hint: 'cleaning, paint, repairs', step: 50 }) +
-        '</div></fieldset></form>' +
+        '</div></fieldset></div>' +
         '<div class="gk-out" aria-live="polite">' +
         '<div class="gk-big"><span>Total cost of this vacancy</span><b data-o="total"></b><em data-o="line"></em></div>' +
         '<div class="gk-stats"><div><span>Each extra day</span><b data-o="day"></b></div><div><span>Each extra week</span><b data-o="week"></b></div></div>' +
@@ -198,7 +198,7 @@
   /* ---------- 3. Rent vs. sell calculator ---------- */
   var rentVsSell = {
     html: function () {
-      return '<div class="gk-card"><form class="gk-in" novalidate>' +
+      return '<div class="gk-card"><div class="gk-in">' +
         '<fieldset><legend>Your home and mortgage</legend><div class="gk-grid">' +
         field('value', 'Home value today', 165000, { pre: '$', step: 1000 }) +
         field('bal', 'Mortgage balance', 98000, { pre: '$', hint: '0 if paid off', step: 1000 }) +
@@ -219,7 +219,7 @@
         field('bump', 'Rent increase', 2, { post: '%/yr', step: 0.5 }) +
         field('sell', 'Selling costs', 7, { post: '%', hint: 'commissions and closing' }) +
         field('inv', 'Return if you invest the cash', 5, { post: '%/yr', step: 0.5 }) +
-        '</div></details></form>' +
+        '</div></details></div>' +
         '<div class="gk-out" aria-live="polite">' +
         '<div class="gk-big"><span>If you rent it, then sell</span><b data-o="keep"></b><em data-o="keepline"></em></div>' +
         '<div class="gk-big"><span>If you sell today</span><b data-o="now"></b><em data-o="nowline"></em></div>' +
