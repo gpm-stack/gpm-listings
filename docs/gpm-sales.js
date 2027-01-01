@@ -54,6 +54,8 @@
     '.gh-gallery { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; margin-bottom: 6px; }',
     // Sale photos come from phones, many of them upright. Each keeps its own shape at one shared height, so an upright photo is not cut down to a wide strip.
     '.gh-gallery img { flex: 0 0 auto; height: clamp(260px, 60vw, 540px); width: auto; border-radius: 8px; scroll-snap-align: start; }',
+    // A wide banner photo (more than twice as wide as tall) fits the width of the page, so it is not blown up past the screen.
+    '.gh-gallery img.gh-wide { height: auto; width: 100%; max-width: 1120px; }',
     '.gh-gallery .gh-none { flex: 0 0 auto; width: min(720px, 86%); aspect-ratio: 4 / 3; height: auto; border-radius: 8px; background: var(--mist); }',
     '.gh-hint { font-size: 13.5px; color: var(--muted); margin-bottom: 22px !important; }',
     '.gh-body { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 36px; align-items: start; }',
@@ -91,7 +93,11 @@
 
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function status(h) { return STATUS[h.status] ? h.status : 'available'; }
-  function specs(h) { return [h.beds ? h.beds + ' bd' : '', h.baths ? h.baths + ' ba' : '', h.sqft ? h.sqft + ' sq ft' : ''].filter(Boolean).join(' · '); }
+  // A package is several buildings sold as one (added December 31, 2026). It is an entry with "kind": "package". The page then
+  // says "package" where it says "home", and the entry's own "specs" line stands where the beds and baths would be.
+  function pack(h) { return h.kind === 'package'; }
+  function noun(h) { return pack(h) ? 'package' : 'home'; }
+  function specs(h) { if (h.specs) return h.specs; return [h.beds ? h.beds + ' bd' : '', h.baths ? h.baths + ' ba' : '', h.sqft ? h.sqft + ' sq ft' : ''].filter(Boolean).join(' · '); }
   function homeUrl(h) { return location.pathname + '?home=' + encodeURIComponent(h.slug); }
   function photo(p) { return /^https?:/.test(p) ? p : BASE + p; }
   function photos(h) { return (h.photos || []).filter(Boolean); }
@@ -104,7 +110,7 @@
   function priceLine(h) { return status(h) === 'sold' ? 'Sold' : (h.price || 'Call for price'); }
   function tags(h) {
     var s = STATUS[status(h)];
-    return '<span class="gh-tag' + s[1] + '">' + s[0] + '</span>' + (h.tenant ? '<span class="gh-tag tenant">Tenant in place</span>' : '') + (h.youtube ? '<span class="gh-tag video">Video tour</span>' : '');
+    return '<span class="gh-tag' + s[1] + '">' + s[0] + '</span>' + (pack(h) ? '<span class="gh-tag tenant">Package deal</span>' : '') + (h.tenant ? '<span class="gh-tag tenant">' + (pack(h) ? 'Rented' : 'Tenant in place') + '</span>' : '') + (h.youtube ? '<span class="gh-tag video">Video tour</span>' : '');
   }
 
   function note(about) { return '<div class="gh-note"><b>By appointment only.</b> Please do not go to the property without an appointment. To set one up, ' + reach(about) + '.</div>'; }
@@ -113,11 +119,11 @@
   function card(h, i) {
     var ph = photos(h), sold = status(h) === 'sold';
     return '<article class="gh-card' + (sold ? ' is-sold' : '') + '">' +
-      '<a class="ph" href="' + homeUrl(h) + '">' + (ph.length ? '<img src="' + esc(photo(ph[0])) + '" alt="' + esc(h.address) + '" loading="' + (i < 6 ? 'eager' : 'lazy') + '">' : '<span class="none">Photos coming soon</span>') + '<span class="tags">' + tags(h) + '</span></a>' +
+      '<a class="ph" href="' + homeUrl(h) + '">' + (ph.length ? '<img src="' + esc(photo(ph[0])) + '" alt="' + esc(h.address) + '" loading="' + (i < 6 ? 'eager' : 'lazy') + '"' + (/^(left|right|top|bottom)$/.test(h.photo_focus || '') ? ' style="object-position:' + h.photo_focus + '"' : '') + '>' : '<span class="none">Photos coming soon</span>') + '<span class="tags">' + tags(h) + '</span></a>' +
       '<div class="info"><div class="gh-rent">' + esc(priceLine(h)) + '</div>' +
       '<div class="specs">' + esc(specs(h)) + '</div><div class="addr">' + esc(h.address) + '</div>' +
       (h.tenant && h.rent && !sold ? '<div class="extra">Rented now at ' + esc(h.rent) + ' a month</div>' : '') +
-      '<div class="acts"><a class="gh-btn gh-btn-navy" href="' + homeUrl(h) + '">View home</a>' + (sold ? '' : '<a class="gh-btn gh-btn-ghost" href="' + homeUrl(h) + '&amp;ask=1">Ask about it</a>') + '</div></div>' +
+      '<div class="acts"><a class="gh-btn gh-btn-navy" href="' + homeUrl(h) + '">View ' + noun(h) + '</a>' + (sold ? '' : '<a class="gh-btn gh-btn-ghost" href="' + homeUrl(h) + '&amp;ask=1">Ask about it</a>') + '</div></div>' +
       '</article>';
   }
 
@@ -137,15 +143,18 @@
     // The video tour is the first thing in the gallery; the player only loads when someone presses play.
     var video = h.youtube ? '<button type="button" class="gh-vslide" data-yt="' + esc(h.youtube) + '" aria-label="Play the video tour of ' + esc(h.address) + '"><img src="https://i.ytimg.com/vi/' + esc(h.youtube) + '/maxresdefault.jpg" alt=""><span class="gh-play" aria-hidden="true"></span><span class="gh-vlabel">Watch the video tour</span></button>' : '';
     var hint = ph.length || h.youtube ? '<p class="gh-hint">' + [h.youtube ? 'Video tour' : '', ph.length ? ph.length + ' photo' + (ph.length === 1 ? '' : 's') : ''].filter(Boolean).join(' and ') + (ph.length + (h.youtube ? 1 : 0) > 1 ? '. Swipe or scroll to see them all.' : '.') + '</p>' : '<p class="gh-hint">Photos are coming soon.</p>';
-    var basics = [['Bedrooms', h.beds], ['Bathrooms', h.baths], ['Square feet', h.sqft], ['Year built', h.year_built], ['Type', h.type]]
+    var basics = [['Bedrooms', h.beds], ['Bathrooms', h.baths], ['Square feet', h.sqft], ['Year built', h.year_built], ['Type', h.type]].concat(h.facts || [])
       .filter(function (r) { return r[1]; }).map(function (r) { return '<div><dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1]) + '</dd></div>'; }).join('');
     var desc = (h.description || []).map(function (p) { return '<p>' + esc(p).replace(/\n/g, '<br>') + '</p>'; }).join('');
     // The investor box only shows what the file gives it. The deal packet holds the rest, and it goes out by request.
     var invRows = [['Rent now', h.tenant && h.rent ? h.rent + ' a month' : ''], ['Lease ends', h.tenant ? day(h.lease_ends) : '']]
       .filter(function (r) { return r[1]; }).map(function (r) { return '<div><dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1]) + '</dd></div>'; }).join('');
-    var inv = !sold && (h.packet || h.tenant) ? '<section class="gh-inv"><h2>For investors</h2>' +
-      (h.tenant ? '<p>This home has a tenant in place.</p>' : '') + (invRows ? '<dl class="gh-basics">' + invRows + '</dl>' : '') +
-      (h.packet ? '<p>Ask and we will send you the deal packet for this house.</p><a class="gh-btn gh-btn-gold gh-ask-btn" data-ask="packet" href="/contact-us/">Send me the deal packet</a>' : '') + '</section>' : '';
+    // The flyer is a PDF kept beside the photos. It opens in a new tab.
+    var flyer = h.flyer && !sold ? '<a class="gh-btn gh-btn-ghost" href="' + esc(photo(h.flyer)) + '" target="_blank" rel="noopener">See the flyer (PDF)</a>' : '';
+    var invBox = !sold && (h.packet || h.tenant || h.flyer) ? '<section class="gh-inv"><h2>For investors</h2>' +
+      (h.tenant ? '<p>' + esc(h.tenant_note || 'This home has a tenant in place.') + '</p>' : '') + (invRows ? '<dl class="gh-basics">' + invRows + '</dl>' : '') +
+      (h.packet ? '<p>Ask and we will send you the deal packet for this ' + (pack(h) ? 'package' : 'house') + '.</p><a class="gh-btn gh-btn-gold gh-ask-btn" data-ask="packet" href="/contact-us/">Send me the deal packet</a>' : '') + flyer + '</section>' : '';
+    var inv = invBox;
     var rows = [['Price', sold ? '' : h.price], ['Status', STATUS[st][0]], ['Last checked', checked(h, data)]]
       .filter(function (r) { return r[1]; }).map(function (r) { return '<dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1]) + '</dd>'; }).join('');
     return '<a class="gh-back" href="' + location.pathname + '">&larr; All homes for sale</a>' +
@@ -154,11 +163,11 @@
       '<div class="gh-gallery">' + video + (gallery || (video ? '' : '<div class="gh-none">Photos coming soon</div>')) + '</div>' + hint +
       (sold ? '' : note(h.address)) +
       '<div class="gh-body"><div class="gh-main">' +
-      (desc ? '<section class="gh-desc"><h2>About this home</h2>' + desc + '</section>' : '') +
+      (desc ? '<section class="gh-desc"><h2>About this ' + noun(h) + '</h2>' + desc + '</section>' : '') +
       (basics ? '<section><h2>The basics</h2><dl class="gh-basics">' + basics + '</dl></section>' : '') + inv +
-      '<section class="gh-ask" id="gh-ask" style="display:none"><h2>Ask about this home</h2><p>Send us your question about ' + esc(h.address) + '. For a faster answer, ' + reach(h.address) + '.</p></section></div>' +
+      '<section class="gh-ask" id="gh-ask" style="display:none"><h2>Ask about this ' + noun(h) + '</h2><p>Send us your question about ' + esc(h.address) + '. For a faster answer, ' + reach(h.address) + '.</p></section></div>' +
       '<aside class="gh-side"><dl>' + rows + '</dl>' +
-      (sold ? '<a class="gh-btn gh-btn-navy" href="' + location.pathname + '">See homes for sale</a>' : '<a class="gh-btn gh-btn-gold gh-ask-btn" href="/contact-us/">Ask about this home</a>') +
+      (sold ? '<a class="gh-btn gh-btn-navy" href="' + location.pathname + '">See homes for sale</a>' : '<a class="gh-btn gh-btn-gold gh-ask-btn" href="/contact-us/">Ask about this ' + noun(h) + '</a>') +
       '<a class="gh-btn gh-btn-ghost" href="' + TEL + '">Call ' + PHONE + '</a>' +
       '<a class="gh-btn gh-btn-ghost" href="' + mailto(h.address) + '">Email us</a>' +
       '<p class="small">Calls about homes for sale go to ' + WHO + ' at GPM Sales and Management. Email: ' + EMAIL + '</p></aside></div>' +
@@ -213,6 +222,13 @@
     });
   }
 
+  function wireWide(root) {
+    [].forEach.call(root.querySelectorAll('.gh-gallery > img'), function (img) {
+      function fit() { if (img.naturalWidth > 2 * img.naturalHeight) img.className = 'gh-wide'; }
+      img.addEventListener('load', fit); if (img.complete) fit();
+    });
+  }
+
   function gone() {
     return '<a class="gh-back" href="' + location.pathname + '">&larr; All homes for sale</a><div class="gh-box"><h2>This home is no longer listed</h2><p>It may have been sold. See the homes for sale now, or call ' + WHO + ' at <a href="' + TEL + '">' + PHONE + '</a>.</p><a class="gh-btn gh-btn-navy" href="' + location.pathname + '">See homes for sale</a></div>';
   }
@@ -235,8 +251,9 @@
         if (!want) { root.innerHTML = grid(data); return; }
         var h = data.homes.filter(function (x) { return x.slug === want; })[0];
         root.innerHTML = h ? detail(h, data) : gone();
-        if (h) document.title = h.street + ', ' + ((h.address || '').split(',').slice(-2, -1)[0] || 'Jackson').trim() + ' MS | ' + (status(h) === 'sold' ? 'Sold' : (h.price ? h.price + ' ' : '') + 'Home for Sale') + ' | GPM';
+        if (h) document.title = h.street + ', ' + ((h.address || '').split(',').slice(-2, -1)[0] || 'Jackson').trim() + ' MS | ' + (status(h) === 'sold' ? 'Sold' : (h.price ? h.price + ' ' : '') + (pack(h) ? 'Package for Sale' : 'Home for Sale')) + ' | GPM';
         if (h) wireVideo(root);
+        if (h) wireWide(root);
         if (h && wireAsk(root, h)) return;
         window.scrollTo(0, 0);
       })

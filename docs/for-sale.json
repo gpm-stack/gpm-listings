@@ -1,6 +1,100 @@
 {
-  "updated_at": "2026-12-05",
+  "updated_at": "2026-12-31",
   "homes": [
+    {
+      "slug": "5-duplex-package",
+      "kind": "package",
+      "street": "5 Duplexes, 10 Units",
+      "address": "5-Duplex Package, Jackson, MS",
+      "status": "available",
+      "price": "$750,000",
+      "specs": "5 duplexes · 10 units · sold as one package",
+      "type": "Duplex package",
+      "tenant": true,
+      "tenant_note": "All 10 units are rented.",
+      "rent": "$9,440",
+      "lease_ends": "",
+      "youtube": "",
+      "facts": [
+        [
+          "Price per unit",
+          "$75,000"
+        ],
+        [
+          "Gross rent per year",
+          "$113,280"
+        ],
+        [
+          "Average rent per unit",
+          "$944 a month"
+        ],
+        [
+          "ZIP codes",
+          "39204, 39211 and 39212"
+        ]
+      ],
+      "photos": [
+        "for-sale/5-duplex-package/01.jpg"
+      ],
+      "photo_focus": "right",
+      "flyer": "for-sale/5-duplex-package/flyer.pdf",
+      "description": [
+        "Five duplexes in Jackson, sold as one package. One contract covers five buildings and ten units.",
+        "Rents in place: $9,440 a month across the package today, fully occupied.",
+        "The five duplexes and their rent:\n5615 Brentwood Dr A & B, 39211: $2,625 a month\n2738 McDowell Road Ext A & B, 39204: $1,550 a month\n2700 McDowell Road Ext A & B, 39204: $1,720 a month\n2071 Cooperwell Dr A & B, 39204: $1,845 a month\n2107 Thousand Oaks Dr A & B, 39212: $1,700 a month\nTotal rent: $9,440 a month",
+        "Rents are monthly totals per duplex as reported by the owner. Gross figures are before taxes, insurance, vacancy, management and repairs. Information deemed reliable but not guaranteed. Buyer to verify.",
+        "Theo J. Davis is a licensed agent and an owner of these properties."
+      ],
+      "packet": true,
+      "checked": "2026-12-31"
+    },
+    {
+      "slug": "4-duplex-package",
+      "kind": "package",
+      "street": "4 Duplexes, 8 Units",
+      "address": "4-Duplex Package, Jackson, MS",
+      "status": "available",
+      "price": "$600,000",
+      "specs": "4 duplexes · 8 units · sold as one package",
+      "type": "Duplex package",
+      "tenant": true,
+      "tenant_note": "All 8 units are rented.",
+      "rent": "$6,815",
+      "lease_ends": "",
+      "youtube": "",
+      "facts": [
+        [
+          "Price per unit",
+          "$75,000"
+        ],
+        [
+          "Gross rent per year",
+          "$81,780"
+        ],
+        [
+          "Average rent per unit",
+          "$852 a month"
+        ],
+        [
+          "ZIP codes",
+          "39204 and 39212"
+        ]
+      ],
+      "photos": [
+        "for-sale/4-duplex-package/01.jpg"
+      ],
+      "photo_focus": "right",
+      "flyer": "for-sale/4-duplex-package/flyer.pdf",
+      "description": [
+        "Four duplexes in Jackson, sold as one package. One contract covers four buildings and eight units.",
+        "Rents in place: $6,815 a month across the package today, fully occupied.",
+        "The four duplexes and their rent:\n2738 McDowell Road Ext A & B, 39204: $1,550 a month\n2700 McDowell Road Ext A & B, 39204: $1,720 a month\n2071 Cooperwell Dr A & B, 39204: $1,845 a month\n2107 Thousand Oaks Dr A & B, 39212: $1,700 a month\nTotal rent: $6,815 a month",
+        "Rents are monthly totals per duplex as reported by the owner. Gross figures are before taxes, insurance, vacancy, management and repairs. Information deemed reliable but not guaranteed. Buyer to verify.",
+        "Theo J. Davis is a licensed agent and an owner of these properties."
+      ],
+      "packet": true,
+      "checked": "2026-12-31"
+    },
     {
       "slug": "1020-1022-voorhees-ave",
       "street": "1020-1022 Voorhees Ave",
