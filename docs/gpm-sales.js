@@ -5,8 +5,8 @@
   var script = document.currentScript;
   var BASE = script && /^https?:/.test(script.src) ? script.src.replace(/[?#].*$/, '').replace(/[^/]+$/, '') : 'https://gpm-stack.github.io/gpm-listings/';
   // Sale questions go to TJ's direct line, not the office line the rental pages use.
-  var WHO = 'TJ Pierce', PHONE = '(601) 317-6565', TEL = 'tel:+16013176565', EMAIL = 'supportgpm@gmail.com';
-  // "call TJ Pierce at (601) 317-6565 or email supportgpm@gmail.com", with both as links. The email is the company inbox, not TJ's own (changed December 2, 2026). about = a house address for the email's subject line.
+  var WHO = 'TJ Pierce', PHONE = '(601) 540-1788', TEL = 'tel:+16015401788', EMAIL = 'supportgpm@gmail.com';
+  // "call TJ Pierce at (601) 540-1788 or email supportgpm@gmail.com", with both as links. The email is the company inbox, not TJ's own (changed December 2, 2026). about = a house address for the email's subject line.
   function reach(about) { return 'call ' + WHO + ' at <a href="' + TEL + '">' + PHONE + '</a> or email <a href="' + mailto(about) + '">' + EMAIL + '</a>'; }
   function mailto(about) { return 'mailto:' + EMAIL + '?subject=' + encodeURIComponent(about ? 'Question about ' + about : 'Question about a home for sale'); }
   // Carrot form "Question About This Property", the same one Homes for Rent uses. When the page includes it, "Ask about this home" opens it with the address filled in.
